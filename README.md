@@ -19,31 +19,58 @@ bundles/     The original packaged .skill bundles (zip archives)
 
 ## Installation
 
-Each skill is a directory containing a `SKILL.md` plus a `references/` folder. Claude Code discovers skills placed in your skills directory.
+### Recommended: [skills.sh](https://skills.sh) CLI
 
-### Personal (available in every project)
+The [`skills`](https://skills.sh) CLI installs straight from this repo — no cloning, and it works across Claude Code, Cursor, and other supported agents.
 
 ```bash
-git clone https://github.com/heyalexrmz/apex-skills.git
-cp -R apex-skills/skills/* ~/.claude/skills/
+# Interactive — pick which skills and the install scope
+npx skills add heyalexrmz/apex-skills
 ```
 
-### Project-scoped (checked in alongside a repo)
+Other handy variants:
 
 ```bash
-mkdir -p .claude/skills
-cp -R /path/to/apex-skills/skills/* .claude/skills/
+# See what's in the repo without installing
+npx skills add heyalexrmz/apex-skills --list
+
+# Install everything, globally, for all agents, no prompts
+npx skills add heyalexrmz/apex-skills --global --all
+
+# Install just one skill
+npx skills add heyalexrmz/apex-skills --skill orbit-blueprint
+
+# Try a skill once without installing it
+npx skills use heyalexrmz/apex-skills@orbit-blueprint
+```
+
+Manage installed skills with `npx skills list`, `npx skills update`, and `npx skills remove`.
+
+### Manual install
+
+Each skill is a directory containing a `SKILL.md` plus a `references/` folder. Copy them into your skills directory by hand:
+
+```bash
+# Personal (available in every project)
+git clone https://github.com/heyalexrmz/apex-skills.git
+cp -R apex-skills/skills/* ~/.claude/skills/
+
+# Or project-scoped (checked in alongside a repo)
+mkdir -p .claude/skills && cp -R apex-skills/skills/* .claude/skills/
 ```
 
 Restart Claude Code (or start a new session) and the skills will be available. Verify with `/help` or by triggering one — e.g. ask Claude to *"spec this out as a blueprint."*
 
-> The `bundles/*.skill` files are the original zip-packaged versions, kept for tools that consume the packaged format. For a normal Claude Code install, use `skills/` as shown above.
+> The `bundles/*.skill` files are the original zip-packaged versions, kept for tools that consume the packaged format. For installs, use the `skills.sh` CLI or the `skills/` directory above.
 
 ## Updating
 
 ```bash
-cd apex-skills && git pull
-cp -R skills/* ~/.claude/skills/
+# If installed via the CLI
+npx skills update
+
+# If installed manually
+cd apex-skills && git pull && cp -R skills/* ~/.claude/skills/
 ```
 
 ## License

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Orbit SDLC",
+      "description": "Plan, decompose, and debug products in the Orbit / Apex workflow: blueprint → work-orders, with bug analysis feeding fixes back into the pipeline.",
+      "skills": [
+        "orbit-blueprint",
+        "orbit-work-orders",
+        "orbit-bug-analyzer"
+      ]
+    }
+  ]
+}
