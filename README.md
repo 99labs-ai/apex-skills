@@ -1,11 +1,13 @@
 # Apex Skills
 
-A small collection of [Claude Code](https://claude.com/claude-code) **Agent Skills** for the Orbit / Apex SDLC workflow — planning products, decomposing them into executable work, and analyzing bugs.
+A small collection of **Agent Skills** for the Orbit / Apex SDLC workflow — planning products, decomposing them into executable work, and analyzing bugs.
+
+Each skill follows the open `SKILL.md` format, so it works with any coding agent that supports skills — [Claude Code](https://claude.com/claude-code), Cursor, Codex, and others.
 
 | Skill | What it does |
 |-------|--------------|
 | **orbit-blueprint** | Interviews you, then produces an *Orbit Blueprint* — a single markdown doc blending a product PRD with a technical build spec, broken into numbered vertical slices ready to hand to a builder. |
-| **orbit-work-orders** | Turns a blueprint requirement or slice into highly specific, agent-agnostic work orders that a coding agent (Claude Code, Cursor, etc.) can execute end-to-end. |
+| **orbit-work-orders** | Turns a blueprint requirement or slice into highly specific, agent-agnostic work orders that a coding agent can execute end-to-end. |
 | **orbit-bug-analyzer** | Analyzes a bug report end-to-end — reproduces it, diagnoses ranked root causes with evidence from the real code, and proposes test cases and ranked fixes in a Bug Analysis doc. |
 
 The three work as a pipeline: **blueprint** (what to build) → **work-orders** (executable units) → and **bug-analyzer** feeds fixes back into the same pipeline.
@@ -13,7 +15,7 @@ The three work as a pipeline: **blueprint** (what to build) → **work-orders** 
 ## Repository layout
 
 ```
-skills/      Unpacked skills — copy these into your skills directory
+skills/      Unpacked skills (SKILL.md + references/) — the install source
 bundles/     The original packaged .skill bundles (zip archives)
 ```
 
@@ -21,45 +23,52 @@ bundles/     The original packaged .skill bundles (zip archives)
 
 ### Recommended: [skills.sh](https://skills.sh) CLI
 
-The [`skills`](https://skills.sh) CLI installs straight from this repo — no cloning, and it works across Claude Code, Cursor, and other supported agents.
+The [`skills`](https://skills.sh) CLI installs straight from this repo — no cloning — and handles agent-specific placement for you, so it's the easiest path regardless of which agent you use.
 
 ```bash
-# Interactive — pick which skills and the install scope
-npx skills add heyalexrmz/apex-skills
+# Interactive — pick which skills, which agents, and the install scope
+npx skills add 99labs-ai/apex-skills
 ```
 
 Other handy variants:
 
 ```bash
 # See what's in the repo without installing
-npx skills add heyalexrmz/apex-skills --list
+npx skills add 99labs-ai/apex-skills --list
 
-# Install everything, globally, for all agents, no prompts
-npx skills add heyalexrmz/apex-skills --global --all
+# Install everything, for all detected agents, globally, no prompts
+npx skills add 99labs-ai/apex-skills --global --all
 
-# Install just one skill
-npx skills add heyalexrmz/apex-skills --skill orbit-blueprint
+# Install one skill into all detected agents
+npx skills add 99labs-ai/apex-skills --agent '*' --skill orbit-blueprint
 
 # Try a skill once without installing it
-npx skills use heyalexrmz/apex-skills@orbit-blueprint
+npx skills use 99labs-ai/apex-skills@orbit-blueprint
 ```
 
-Manage installed skills with `npx skills list`, `npx skills update`, and `npx skills remove`.
+Manage installed skills with `npx skills list`, `npx skills update`, and `npx skills remove`. Run `npx skills add --help` for the full set of agents and flags.
 
 ### Manual install
 
-Each skill is a directory containing a `SKILL.md` plus a `references/` folder. Copy them into your skills directory by hand:
+Each skill is a directory containing a `SKILL.md` plus a `references/` folder. Copy the ones you want into your agent's skills directory:
+
+```bash
+git clone https://github.com/99labs-ai/apex-skills.git
+```
+
+Then place the skill folders where your agent looks for them. For example, Claude Code:
 
 ```bash
 # Personal (available in every project)
-git clone https://github.com/heyalexrmz/apex-skills.git
 cp -R apex-skills/skills/* ~/.claude/skills/
 
 # Or project-scoped (checked in alongside a repo)
 mkdir -p .claude/skills && cp -R apex-skills/skills/* .claude/skills/
 ```
 
-Restart Claude Code (or start a new session) and the skills will be available. Verify with `/help` or by triggering one — e.g. ask Claude to *"spec this out as a blueprint."*
+Other agents use their own skills directory — consult your agent's docs, or just use the `skills.sh` CLI above, which places files correctly for each agent automatically.
+
+Start a new session and trigger a skill to confirm it loaded — e.g. ask the agent to *"spec this out as a blueprint."*
 
 > The `bundles/*.skill` files are the original zip-packaged versions, kept for tools that consume the packaged format. For installs, use the `skills.sh` CLI or the `skills/` directory above.
 
