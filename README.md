@@ -8,9 +8,10 @@ Each skill follows the open `SKILL.md` format, so it works with any coding agent
 |-------|--------------|
 | **orbit-blueprint** | Interviews you, then produces an *Orbit Blueprint* — a single markdown doc blending a product PRD with a technical build spec, broken into numbered vertical slices ready to hand to a builder. |
 | **orbit-work-orders** | Turns a blueprint requirement or slice into highly specific, agent-agnostic work orders that a coding agent can execute end-to-end. |
+| **orbit-execute** | Drives a coding agent through building one work order: grounds in the real code, plans it, builds it on its own branch, proves it with tests, runs multi-round review until it converges, and closes it out in the `.orbit/` plan — resumable from a durable execution record. |
 | **orbit-bug-analyzer** | Analyzes a bug report end-to-end — reproduces it, diagnoses ranked root causes with evidence from the real code, and proposes test cases and ranked fixes in a Bug Analysis doc. |
 
-The three work as a pipeline: **blueprint** (what to build) → **work-orders** (executable units) → and **bug-analyzer** feeds fixes back into the same pipeline.
+The skills work as a pipeline: **blueprint** (what to build) → **work-orders** (executable units) → **execute** (build & certify each unit) → and **bug-analyzer** feeds fixes back into the same pipeline.
 
 ## Repository layout
 
@@ -21,7 +22,18 @@ bundles/     The original packaged .skill bundles (zip archives)
 
 ## Installation
 
-### Recommended: [skills.sh](https://skills.sh) CLI
+### Claude Code plugin (one-command install)
+
+This repo is also a [Claude Code plugin](https://code.claude.com/docs/en/plugins). Inside Claude Code, add the marketplace and install — no clone, no copying:
+
+```text
+/plugin marketplace add 99labs-ai/apex-skills
+/plugin install apex-skills@apex
+```
+
+That installs all four skills as a versioned, updatable plugin. Plugin skills are namespaced, so you invoke them as `/apex-skills:orbit-blueprint` (model-invoked triggering by description works the same as ever). Update later with `/plugin marketplace update`.
+
+### Recommended (any agent): [skills.sh](https://skills.sh) CLI
 
 The [`skills`](https://skills.sh) CLI installs straight from this repo — no cloning — and handles agent-specific placement for you, so it's the easiest path regardless of which agent you use.
 

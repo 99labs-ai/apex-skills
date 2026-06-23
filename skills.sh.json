@@ -4,10 +4,11 @@
   "groupings": [
     {
       "title": "Orbit SDLC",
-      "description": "Plan, decompose, and debug products in the Orbit / Apex workflow: blueprint → work-orders, with bug analysis feeding fixes back into the pipeline.",
+      "description": "Plan, decompose, build, and debug products in the Orbit / Apex workflow: blueprint → work-orders → execute, with bug analysis feeding fixes back into the pipeline.",
       "skills": [
         "orbit-blueprint",
         "orbit-work-orders",
+        "orbit-execute",
         "orbit-bug-analyzer"
       ]
     }

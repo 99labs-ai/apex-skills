@@ -220,6 +220,11 @@ the state. After writing, present the new work-order files (and the updated
 index) to the user; offer a single combined markdown export if they want one for
 pasting into the Planner.
 
+Once the work orders exist, the **orbit-execute** skill is the runtime companion
+that builds one end-to-end — grounding, planning, building on its branch,
+proving it with the validation gate, and converging through review. This skill
+defines the *what*; orbit-execute drives the *build*.
+
 ## Branching — a branch per work order under a slice umbrella
 
 Each work order maps to a git branch so the plan and the code line up by id. The

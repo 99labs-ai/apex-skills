@@ -1,0 +1,22 @@
+{
+  "name": "apex-skills",
+  "version": "1.0.0",
+  "description": "Orbit/Apex SDLC skills for coding agents: blueprint → work-orders → execution, plus bug analysis. Plan products, decompose them into executable work, drive and certify the build, and analyze bugs.",
+  "author": {
+    "name": "99Labs",
+    "email": "alex@99labs.co"
+  },
+  "homepage": "https://github.com/99labs-ai/apex-skills",
+  "repository": "https://github.com/99labs-ai/apex-skills",
+  "keywords": [
+    "orbit",
+    "apex",
+    "sdlc",
+    "blueprint",
+    "work-orders",
+    "execution",
+    "bug-analysis",
+    "agentic-engineering"
+  ],
+  "skills": ["./skills"]
+}

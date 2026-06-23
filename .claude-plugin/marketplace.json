@@ -1,0 +1,19 @@
+{
+  "name": "apex",
+  "owner": {
+    "name": "99Labs",
+    "email": "alex@99labs.co"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "99Labs Apex/Orbit SDLC skills: blueprint, work-orders, execution, and bug analysis for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "apex-skills",
+      "source": "./",
+      "description": "Orbit/Apex SDLC skills: blueprint → work-orders → execution, plus bug analysis.",
+      "tags": ["orbit", "apex", "sdlc", "blueprint", "work-orders", "bug-analysis"]
+    }
+  ]
+}
