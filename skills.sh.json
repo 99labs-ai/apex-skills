@@ -3,13 +3,23 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Orbit SDLC",
-      "description": "Plan, decompose, build, and debug products in the Orbit / Apex workflow: blueprint → work-orders → execute, with bug analysis feeding fixes back into the pipeline.",
+      "title": "Orbit SDLC pipeline",
+      "description": "Take a product from raw client input to shipped, verified code: discovery → blueprint → work-orders → execute → review, with bug analysis feeding fixes back into the pipeline.",
       "skills": [
+        "orbit-discovery",
         "orbit-blueprint",
         "orbit-work-orders",
         "orbit-execute",
+        "orbit-review",
         "orbit-bug-analyzer"
+      ]
+    },
+    {
+      "title": "Orbit control tower",
+      "description": "Visibility and tracking over a running plan: report status and budget drift, and sync the .orbit/ plan to the Apex control tower.",
+      "skills": [
+        "orbit-status",
+        "orbit-sync"
       ]
     }
   ]

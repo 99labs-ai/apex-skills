@@ -1,17 +1,28 @@
 # Apex Skills
 
-A small collection of **Agent Skills** for the Orbit / Apex SDLC workflow — planning products, decomposing them into executable work, and analyzing bugs.
+A collection of **Agent Skills** for the Orbit / Apex SDLC workflow — taking a product from raw client input, through planning and executable work, to shipped and verified code, with control-tower visibility over the whole thing.
 
 Each skill follows the open `SKILL.md` format, so it works with any coding agent that supports skills — [Claude Code](https://claude.com/claude-code), Cursor, Codex, and others.
 
+**Pipeline** — raw input → shipped code:
+
 | Skill | What it does |
 |-------|--------------|
+| **orbit-discovery** | Turns raw client input — meeting transcripts, call notes, email threads, a rough pitch — into a structured *Requirements* brief (numbered requirements with testable acceptance criteria) plus a gap analysis, ready to feed a blueprint. |
 | **orbit-blueprint** | Interviews you, then produces an *Orbit Blueprint* — a single markdown doc blending a product PRD with a technical build spec, broken into numbered vertical slices ready to hand to a builder. |
 | **orbit-work-orders** | Turns a blueprint requirement or slice into highly specific, agent-agnostic work orders that a coding agent can execute end-to-end. |
 | **orbit-execute** | Drives a coding agent through building one work order: grounds in the real code, plans it, builds it on its own branch, proves it with tests, runs multi-round review until it converges, and closes it out in the `.orbit/` plan — resumable from a durable execution record. |
+| **orbit-review** | Reviews a diff, branch, or PR in disciplined rounds — Blocking vs. Advisory findings across correctness/tests, spec alignment, and conventions/safety — tracing findings to the work order's acceptance criteria and the blueprint's decisions. |
 | **orbit-bug-analyzer** | Analyzes a bug report end-to-end — reproduces it, diagnoses ranked root causes with evidence from the real code, and proposes test cases and ranked fixes in a Bug Analysis doc. |
 
-The skills work as a pipeline: **blueprint** (what to build) → **work-orders** (executable units) → **execute** (build & certify each unit) → and **bug-analyzer** feeds fixes back into the same pipeline.
+**Control tower** — visibility over a running plan:
+
+| Skill | What it does |
+|-------|--------------|
+| **orbit-status** | Reports where a plan stands — progress, budget/point drift, blockers, and what's next — reconciling what the plan claims against what git shows. Renders internal (points, $, drift) or client-facing (milestones only). |
+| **orbit-sync** | Syncs a local `.orbit/` plan to the Apex control tower over the Apex MCP server (project / requirements / blueprint / phases / work orders), idempotently via an ID-mapping ledger, surfacing conflicts instead of overwriting. |
+
+The pipeline runs left to right: **discovery** (requirements) → **blueprint** (what to build) → **work-orders** (executable units) → **execute** (build & certify each unit) → **review** (gate the merge) — with **bug-analyzer** feeding fixes back in, and **status** / **sync** giving visibility throughout.
 
 ## Repository layout
 
