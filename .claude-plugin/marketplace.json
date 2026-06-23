@@ -5,8 +5,8 @@
     "email": "alex@99labs.co"
   },
   "metadata": {
-    "version": "1.0.0",
-    "description": "99Labs Apex/Orbit SDLC skills: blueprint, work-orders, execution, and bug analysis for coding agents."
+    "version": "1.1.0",
+    "description": "99Labs Apex/Orbit SDLC skills: discovery, blueprint, work-orders, execute, review, bug analysis, status, and Apex sync for coding agents."
   },
   "plugins": [
     {
